@@ -24,9 +24,9 @@
   異なる裏技アイテムを6つ集めたあと、7つ目を発動させてから引くと、
   特別な背景・特別アイテム・特別演出の札が出て、福大吉が確定する。
 
-  確率の基本（福大吉/大吉/中吉/小吉/吉/末吉）: 2/18/25/25/20/10 (%)
-  確率アップ1段階: 8/34/24/18/11/5
-  確率アップ2段階: 20/48/16/9/5/2
+  確率の基本（福大吉/大吉/吉/中吉/小吉/末吉）: 2/18/20/25/25/10 (%)
+  確率アップ1段階: 8/34/11/24/18/5
+  確率アップ2段階: 20/48/5/16/9/2
   複数の確率アップは重なって最大2段階まで。背景変更は最後に発動したものが優先。
   効果は次の1回の引きにだけ効く。結果画面で発動した背景変更は、その場の札にも即座に反映される。
 
@@ -285,6 +285,8 @@
     transition:opacity .25s,transform .25s;z-index:50;max-width:92vw;text-align:center}
   .toast.show{opacity:1;transform:translateX(-50%)}
   footer{text-align:center;color:var(--sub);font-size:14px;margin-top:28px;line-height:1.8}
+  footer .tools{font-size:13px;margin-top:6px}
+  footer .tools a{color:var(--sub);text-decoration:underline;text-underline-offset:3px}
   .updatebar{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);
     z-index:55;display:flex;align-items:center;gap:2px;background:var(--ink);color:var(--bg);
     border-radius:999px;padding:6px 8px 6px 18px;box-shadow:var(--shadow);max-width:94vw}
@@ -410,6 +412,7 @@
     集めた品物や引いた回数、画面の設定は、このスマホやパソコンの中だけに保存します。外へ送りません。<br>
     このページが何回開かれたかだけを数えています。名前などは集めません。<br>
     <span id="versionLine"></span>
+    <div class="tools">ほかの小さな道具：<a href="https://mi2t-apps.github.io/shopping-checklist/" target="_blank" rel="noopener">おかいものチェックリスト</a>／<a href="https://mi2t-apps.github.io/warikan-v2/" target="_blank" rel="noopener">割り勘電卓</a></div>
   </footer>
 </div>
 
@@ -442,8 +445,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   "use strict";
   /* QRは公開URL＋札の番号（絵の組み合わせまで再現できる番号）になります */
   var PUBLIC_BASE_URL = "https://mi2t-apps.github.io/fuku-mikuji/";
-  var APP_VERSION = "2026.12.30.2";
-  var FORTUNES = ["福大吉","大吉","中吉","小吉","吉","末吉"];
+  var APP_VERSION = "2026.12.30.3";
+  var FORTUNES = ["福大吉","大吉","吉","中吉","小吉","末吉"];
+  /* QRの札番号は従来の並び（福大吉/大吉/中吉/小吉/吉/末吉）のまま変換し、既存の札とずれないようにする */
+  var FORTUNE_TO_QR = [0,1,4,2,3,5];
+  var FORTUNE_FROM_QR = [0,1,3,4,2,5];
   var OPENING = [
     "今日は、ほっとする知らせがにあう日です。",
     "小さな「ありがとう」が、大きな福を呼びます。",
@@ -1196,9 +1202,9 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   var pending={boost:0,sky:null,frame:null,bigMotif:null};
   var current=null, drawing=false;
   function fortuneWeights(boost){
-    if(boost>=2)return [20,48,16,9,5,2];
-    if(boost===1)return [8,34,24,18,11,5];
-    return [2,18,25,25,20,10];
+    if(boost>=2)return [20,48,5,16,9,2];
+    if(boost===1)return [8,34,11,24,18,5];
+    return [2,18,20,25,25,10];
   }
   function completionSky(){
     if(state.fukuComplete&&state.secretComplete)return (state.count%2===0)?"fukufull":"secretfull";
@@ -1245,7 +1251,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     return r;
   }
   function encodeResult(r){
-    var parts=[r.fi,r.opening,r.en,r.money,r.body,r.joy,r.lucky,r.color,
+    var parts=[FORTUNE_TO_QR[r.fi],r.opening,r.en,r.money,r.body,r.joy,r.lucky,r.color,
       SKIES.indexOf(r.sky),MIDS.indexOf(r.mid),LOWS.indexOf(r.low),FRAMES.indexOf(r.frame),
       r.itemIdx,r.year,r.num,r.special?1:0,(r.bigMotif?BIG_MOTIFS.indexOf(r.bigMotif)+1:0),
       DECORS.indexOf(r.decor||"none"),TINTS.indexOf(r.tint||"none"),r.layout||0,r.plaque||0,
@@ -1271,7 +1277,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var dim=[31,((yr%4===0&&yr%100!==0)||yr%400===0)?29:28,31,30,31,30,31,31,30,31,30,31][mo-1];
       if(dy>dim)return null;
       var seasonal=SEASONAL[seg[1].slice(4,6)+"-"+seg[1].slice(6,8)]||null;
-      return {fi:p[0],fortune:FORTUNES[p[0]],opening:p[1],en:p[2],money:p[3],body:p[4],joy:p[5],
+      return {fi:FORTUNE_FROM_QR[p[0]],fortune:FORTUNES[FORTUNE_FROM_QR[p[0]]],opening:p[1],en:p[2],money:p[3],body:p[4],joy:p[5],
         lucky:p[6],color:p[7],sky:SKIES[p[8]],mid:MIDS[p[9]],low:LOWS[p[10]],frame:FRAMES[p[11]],
         itemIdx:p[12],itemId:FUKU_ITEMS[p[12]][0],year:p[13],num:p[14],special:!!p[15],
         bigMotif:(p.length>16&&p[16]>0)?BIG_MOTIFS[p[16]-1]:null,
