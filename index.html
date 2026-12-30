@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="凶なし、全部前向き。筒を長押しするかスマホを振って引く、福あつめ付きのおみくじです。">
+<meta name="description" content="悪い結果はありません。全部、前向きな言葉です。筒を長く押すか、スマホを振って引くおみくじです。">
 <meta name="theme-color" content="#fdf1e7">
 <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="assets/icon-192.png">
@@ -263,10 +263,11 @@
   .actions button{flex:1 1 140px;border:2px solid var(--line);background:var(--card);color:var(--ink);
     font:inherit;font-size:17px;font-weight:800;border-radius:999px;padding:14px 10px;min-height:56px;cursor:pointer}
   .actions button.primary{background:var(--accent);border-color:var(--accent);color:#fff}
-  .qrpanel{margin-top:16px;border:2px solid var(--line);border-radius:22px;background:var(--card);padding:18px;text-align:center;display:none}
+  .qrpanel{margin-top:22px;border:2px solid var(--line);border-radius:22px;background:var(--chip);padding:18px 14px;text-align:center;display:none}
   .qrpanel.show{display:block}
   .qrpanel h2{margin:0 0 4px;font-size:20px}
-  .qrpanel p{margin:4px 0;color:var(--sub);font-size:15px}
+  .qrpanel p{margin:4px 0;color:var(--sub);font-size:16px}
+  .qrpanel .qr-how{color:var(--ink);font-weight:700;font-size:17px}
   .qrbox{width:230px;height:230px;margin:12px auto;background:#fff;border-radius:16px;display:flex;align-items:center;justify-content:center;padding:10px}
   .qrbox svg{width:100%;height:100%}
   .code-text{word-break:break-all;font-size:14px;background:var(--chip);border-radius:12px;padding:10px;margin-top:10px}
@@ -299,30 +300,30 @@
 </head>
 <body>
 <div class="updatebar" id="updateBar" hidden>
-  <button type="button" id="updateReload">新しいバージョンがあります</button>
-  <button type="button" class="dismiss" id="updateDismiss" aria-label="更新の案内を閉じる">×</button>
+  <button type="button" id="updateReload">新しいものがあります。押すと読み直します</button>
+  <button type="button" class="dismiss" id="updateDismiss" aria-label="このお知らせを閉じる">×</button>
 </div>
 <div class="wrap">
   <div class="topbar">
     <button type="button" class="dateline" id="dateLine" aria-label="今日の日付"></button>
     <div class="controls">
-      <div class="seg" role="group" aria-label="表示の明るさ">
+      <div class="seg" role="group" aria-label="画面の明るさ">
         <button type="button" data-theme-btn="light" aria-pressed="true">明るい</button>
         <button type="button" data-theme-btn="dark" aria-pressed="false">ダーク</button>
-        <button type="button" data-theme-btn="auto" aria-pressed="false">自動</button>
+        <button type="button" data-theme-btn="auto" aria-pressed="false">じどう</button>
       </div>
-      <button type="button" class="soundbtn" id="soundBtn" aria-pressed="false">音：切</button>
-      <button type="button" class="soundbtn" id="shakeBtn" aria-pressed="false">振って引く：切</button>
+      <button type="button" class="soundbtn" id="soundBtn" aria-pressed="false">音：オフ</button>
+      <button type="button" class="soundbtn" id="shakeBtn" aria-pressed="false">振って引く：オフ</button>
     </div>
   </div>
 
   <h1 id="title">今日の<span class="fuku">福</span>みくじ</h1>
-  <p class="subtitle">凶なし、全部前向き。何度でも引けます。</p>
+  <p class="subtitle">悪い結果はありません。全部、前向きな言葉です。<br>何度でも引けます。</p>
 
   <div class="scene" id="scene">
     <div id="sceneArt"></div>
     <div id="glow"></div>
-    <button type="button" id="cylinder" aria-label="おみくじの筒。長押しして振るか、スマホを振ると引けます">
+    <button type="button" id="cylinder" aria-label="おみくじの筒。長く押すか、スマホを振ると引けます">
       <svg viewBox="0 0 200 260" aria-hidden="true">
         <g id="stick"><rect x="92" y="196" width="16" height="86" rx="7" fill="#e8c98f" stroke="#b98d4f" stroke-width="3"/><rect x="92" y="196" width="16" height="20" rx="7" fill="#c73e2e"/></g>
         <g id="cylGroup">
@@ -340,7 +341,7 @@
       </svg>
     </button>
     <button type="button" class="hotspot" id="mikanBtn" aria-label="みかん" tabindex="-1"></button>
-    <button type="button" class="hotspot" id="zodiacBtn" aria-label="干支の飾り" tabindex="-1"></button>
+    <button type="button" class="hotspot" id="zodiacBtn" aria-label="今年の動物のかざり" tabindex="-1"></button>
     <button type="button" class="hotspot corner" id="cTL" aria-hidden="true" tabindex="-1"></button>
     <button type="button" class="hotspot corner" id="cTR" aria-hidden="true" tabindex="-1"></button>
     <button type="button" class="hotspot corner" id="cBR" aria-hidden="true" tabindex="-1"></button>
@@ -348,8 +349,8 @@
     <div class="edge"></div>
     <div class="sparkle" id="sparkle" style="left:46%;top:22%">✦</div>
   </div>
-  <div class="holdring" id="holdHint">筒を長押しして振ってね</div>
-  <p class="shake-note" id="shakeNote">スマホを振って引くには、上の「振って引くを有効にする」を押して、動きの許可をしてください。筒の長押しでも引けます。</p>
+  <div class="holdring" id="holdHint">筒を長く押してね</div>
+  <p class="shake-note" id="shakeNote">スマホを振って引きたいときは、上の「振って引くをオンにする」を押してください。スマホから「動きを使ってもよいですか」と聞かれたら、ゆるしてください。筒を長く押しても引けます。</p>
 
   <p class="counter">これまでに引いた回数　<span class="n" id="countNum">0</span> 回</p>
 
@@ -359,9 +360,9 @@
       <div class="badges" id="badges"></div>
       <p class="opening" id="openingText"></p>
       <div class="fields">
-        <div class="field"><h3>人との縁</h3><p id="enText"></p></div>
+        <div class="field"><h3>人とのつながり</h3><p id="enText"></p></div>
         <div class="field"><h3>お金</h3><p id="moneyText"></p></div>
-        <div class="field"><h3>体</h3><p id="bodyText"></p></div>
+        <div class="field"><h3>からだ</h3><p id="bodyText"></p></div>
         <div class="field"><h3>今日の小さな楽しみ</h3><p id="joyText"></p></div>
       </div>
       <div class="lucky">
@@ -372,27 +373,26 @@
       <div class="card-meta" id="cardMeta"></div>
       <div class="actions">
         <button type="button" class="primary" id="againBtn">もう一度引く</button>
-        <button type="button" id="copyBtn">結果をコピー</button>
-        <button type="button" id="qrBtn">QRで送る</button>
+        <button type="button" id="copyBtn">結果の文をコピー</button>
       </div>
-    </div>
-  </section>
-
-  <section class="qrpanel" id="qrPanel">
-    <h2>友達にこの札を送る</h2>
-    <p>QRを読み取ると、同じ札が開きます。名前などの個人情報は入っていません。</p>
-    <div class="qrbox" id="qrBox"></div>
-    <p id="qrNote">QRを読み取ると、絵まで同じ札が開きます。受け取った側の集めたアイテムや引いた回数には影響しません。</p>
-    <div class="code-text" id="codeText"></div>
-    <div class="actions">
-      <button type="button" id="copyCodeBtn">札のリンクをコピー</button>
-      <button type="button" id="simulateBtn">受け取った画面を見る</button>
+      <section class="qrpanel" id="qrPanel" aria-label="友達にこの札を送る">
+        <h2>友達にこの札を送る</h2>
+        <p class="qr-how">このQRコードを友達に見せてください。友達がスマホのカメラで読み取ると、絵まで同じ札が開きます。</p>
+        <div class="qrbox" id="qrBox" role="img" aria-label="この札を開くQRコード"></div>
+        <p id="qrNote">QRコードの画像を保存して送ることもできます。名前などは入っていません。受け取った友達の集めた品物や、引いた回数は変わりません。</p>
+        <div class="actions">
+          <button type="button" class="primary" id="saveQrBtn">QR画像を保存</button>
+          <button type="button" id="copyCodeBtn">札を開くリンクをコピー</button>
+          <button type="button" id="simulateBtn">友達に見える画面をたしかめる</button>
+        </div>
+        <div class="code-text" id="codeText"></div>
+      </section>
     </div>
   </section>
 
   <section class="collect" id="fukuCollect">
     <h2>福あつめ</h2>
-    <p class="note" id="fukuNote">引くたびに、縁起のよい品がひとつ集まります。何度も引いて集めてね。</p>
+    <p class="note" id="fukuNote">引くたびに、えんぎのよい品物が1つ集まります。</p>
     <div class="grid" id="fukuGrid"></div>
   </section>
 
@@ -403,23 +403,23 @@
   </section>
 
   <div class="resetrow">
-    <button type="button" class="resetbtn" id="resetBtn">最初からやり直す（リセット）</button>
+    <button type="button" class="resetbtn" id="resetBtn">集めた品物を消して、はじめからにする</button>
   </div>
 
   <footer>
-    集めたアイテムや引いた回数、表示の設定は、この端末のブラウザ内だけに保存され、外部に送信されません。<br>
-    ページの利用状況を知るため、アクセス数だけを数えています。<br>
+    集めた品物や引いた回数、画面の設定は、このスマホやパソコンの中だけに保存します。外へ送りません。<br>
+    このページが何回開かれたかだけを数えています。名前などは集めません。<br>
     <span id="versionLine"></span>
   </footer>
 </div>
 
 <div class="modal" id="resetModal" role="dialog" aria-modal="true" aria-labelledby="resetTitle">
   <div class="modal-box">
-    <h2 id="resetTitle">最初からやり直しますか？</h2>
-    <p>集めたアイテムと引いた回数が、すべて消えて初期状態に戻ります。</p>
+    <h2 id="resetTitle">はじめからにしますか？</h2>
+    <p>集めた品物と引いた回数が、全部消えます。元には戻せません。</p>
     <div class="actions">
       <button type="button" id="resetCancel">やめておく</button>
-      <button type="button" class="primary" id="resetOk">リセットする</button>
+      <button type="button" class="primary" id="resetOk">消して、はじめからにする</button>
     </div>
   </div>
 </div>
@@ -442,189 +442,189 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   "use strict";
   /* QRは公開URL＋札の番号（絵の組み合わせまで再現できる番号）になります */
   var PUBLIC_BASE_URL = "https://mi2t-apps.github.io/fuku-mikuji/";
-  var APP_VERSION = "2026.12.30.1";
+  var APP_VERSION = "2026.12.30.2";
   var FORTUNES = ["福大吉","大吉","中吉","小吉","吉","末吉"];
   var OPENING = [
-    "今日は、ほっとする知らせが似合う日です。",
+    "今日は、ほっとする知らせがにあう日です。",
     "小さな「ありがとう」が、大きな福を呼びます。",
-    "笑顔の種が、あちこちで芽を出しています。",
-    "焦らず進むほど、道は明るく開けます。",
-    "あなたの優しさが、誰かの力になっています。",
+    "笑顔のたねが、あちこちでめを出しています。",
+    "あせらず進むほど、道は明るく開けます。",
+    "あなたのやさしさが、誰かの力になっています。",
     "今日の風は、背中をそっと押してくれます。",
-    "思いがけないところに、嬉しい発見があります。",
+    "思いがけないところに、うれしい発見があります。",
     "心をゆるめると、福は近くにやってきます。",
-    "丁寧な一歩が、確かな幸せにつながります。",
+    "ていねいな一歩が、たしかな幸せにつながります。",
     "今日は、自分をほめるのにぴったりの日です。",
-    "懐かしい声が、心を温めてくれそうです。",
+    "なつかしい声が、心を温めてくれそうです。",
     "小さな工夫が、一日を楽しく変えます。",
-    "あなたのペースで大丈夫。福は逃げません。",
-    "ほんの少しの勇気が、素敵な扉を開きます。",
+    "あなたのペースで大丈夫。福はにげません。",
+    "ほんの少しの勇気が、すてきなとびらを開きます。",
     "今日の空は、あなたの味方です。",
-    "忘れていた楽しみが、顔を出しそうです。",
-    "人の温かさに触れて、心がほぐれます。",
-    "きれいに整えた場所から、福が入ります。",
+    "わすれていた楽しみが、顔を出しそうです。",
+    "人のあたたかさにふれて、心がほぐれます。",
+    "きれいにした場所から、福が入ります。",
     "今日は、好きなものを選んでよい日です。",
-    "穏やかな時間が、明日の元気を育てます。",
+    "おだやかな時間が、明日の元気をそだてます。",
     "あなたの言葉が、場を明るくします。",
-    "小さな約束を守ることで、信頼が深まります。",
+    "小さな約束を守ることで、しんらいが深まります。",
     "今日は、甘いものが福を運びます。",
-    "迷ったら、心が軽くなる方を選んでみて。",
-    "あなたの経験が、誰かの助けになります。",
-    "ほっと一息つく時間が、運を整えます。",
+    "まよったら、心が軽くなる方を選んでみて。",
+    "あなたのけいけんが、誰かの助けになります。",
+    "ほっと一息つくと、運がよくなります。",
     "今日は、新しい色を取り入れる日です。",
-    "嬉しい偶然が、そっと近づいています。",
+    "うれしいぐうぜんが、そっと近づいています。",
     "あなたの笑い声が、福の合図です。",
-    "丁寧に淹れた一杯が、心を満たします。",
-    "今日は、昔の得意が輝く日です。",
-    "小さな節約が、大きな安心につながります。",
-    "あなたの気配りが、場を和ませます。",
+    "ていねいに入れたお茶で、心がほっとします。",
+    "今日は、昔のとくいがかがやく日です。",
+    "小さなせつやくが、大きな安心につながります。",
+    "あなたのきくばりが、場をほっとさせます。",
     "今日は、空を見上げるといいことがあります。",
-    "ほんの少し早めの行動が、余裕を生みます。",
-    "あなたの手仕事に、温かさが宿っています。",
+    "ほんの少し早めの行動が、よゆうを生みます。",
+    "あなたの手仕事に、あたたかさがあります。",
     "今日は、好きな歌が背中を押します。",
-    "穏やかな挨拶から、よい縁が広がります。",
-    "あなたの「大丈夫」が、誰かを救います。",
-    "福は、日常のすき間に隠れています。"
+    "おだやかなあいさつから、よいつながりが広がります。",
+    "あなたの「大丈夫」が、誰かの助けになります。",
+    "福は、毎日のすきまにかくれています。"
   ];
   var EN = [
-    "懐かしい人からの連絡が、心を温めます。",
-    "ありがとうを伝えると、縁が深まります。",
-    "笑顔の挨拶が、よい流れを作ります。",
-    "相手の話をゆっくり聞くと、信頼が増えます。",
-    "小さな気配りが、大きく喜ばれます。",
-    "家族との何気ない会話が、宝物になります。",
+    "なつかしい人からの連絡が、心を温めます。",
+    "ありがとうと言うと、つながりが深まります。",
+    "笑顔のあいさつが、よい流れを作ります。",
+    "相手の話をゆっくり聞くと、しんらいが増えます。",
+    "小さなきくばりが、大きく喜ばれます。",
+    "家族との何でもない会話が、たからものになります。",
     "友人との約束が、楽しみを増やします。",
-    "あなたの優しさが、巡って返ってきます。",
-    "昔の知り合いとの再会に、温かさがあります。",
-    "一緒に笑える時間が、縁を育てます。",
-    "感謝の言葉は、短くても心に届きます。",
-    "相手の得意をほめると、場が明るくなります。",
+    "あなたのやさしさが、めぐって返ってきます。",
+    "昔の知り合いとまた会うと、心があたたかくなります。",
+    "一緒に笑える時間が、つながりをそだてます。",
+    "かんしゃの言葉は、短くても心に届きます。",
+    "相手のとくいをほめると、場が明るくなります。",
     "連絡を一つ返すと、心がすっきりします。",
     "あなたの聞き上手が、誰かをほっとさせます。",
-    "小さなおすそ分けが、笑顔を広げます。",
+    "少し分けてあげると、笑顔が広がります。",
     "約束の時間を守ると、安心が広がります。",
-    "懐かしい写真が、会話のきっかけになります。",
-    "あなたの言葉選びが、相手を和ませます。",
-    "誰かの頑張りに気づくと、縁が深まります。",
+    "なつかしい写真が、会話のきっかけになります。",
+    "あなたの言葉の選び方が、相手をほっとさせます。",
+    "誰かのがんばりに気づくと、つながりが深まります。",
     "一緒にお茶を飲む時間が、福を呼びます。",
-    "素直な一言が、誤解をほどきます。",
-    "あなたの存在が、場の安心になっています。",
-    "楽しい誘いには、軽やかに応えてみて。",
+    "すなおな一言が、ごかいをほどきます。",
+    "あなたがいることが、場の安心になっています。",
+    "楽しいおさそいには、気軽にのってみて。",
     "大切な人へ、元気な声を届けましょう。"
   ];
   var MONEY = [
-    "小さな工夫が、暮らしを豊かにします。",
-    "お気に入りを大切に使うと、満足が増えます。",
-    "買い物の前に一呼吸。よい選択ができます。",
-    "お財布を整えると、心もすっきりします。",
-    "小さな積み重ねが、安心を育てます。",
-    "本当に好きなものへの出費は、心の栄養です。",
-    "家計の見直しに、よい発見がありそうです。",
-    "お得な情報は、落ち着いて確かめましょう。",
-    "使わないものを手放すと、暮らしが軽くなります。",
-    "丁寧な暮らしが、無駄を減らします。",
-    "旬の食材は、美味しくてお財布にも優しいです。",
-    "小さな目標を立てると、貯める楽しみが増えます。",
-    "お金の話は、信頼できる人と穏やかに。",
-    "必要なものと欲しいものを分けると、選択が楽になります。",
-    "ポイントやクーポンの確認が、小さな得を呼びます。",
-    "手作りの楽しみが、節約と満足を両立します。",
+    "小さな工夫が、くらしをゆたかにします。",
+    "お気に入りを大切に使うと、まんぞくが増えます。",
+    "買う前に、ひと息つきましょう。よく選べます。",
+    "おさいふの中をきれいにすると、心もすっきりします。",
+    "小さなつみかさねが、安心をそだてます。",
+    "本当に好きなものに使うお金は、心のごほうびです。",
+    "お金の使い方を見直すと、よい発見がありそうです。",
+    "おとくな話は、落ち着いてたしかめましょう。",
+    "使わないものを手放すと、くらしが軽くなります。",
+    "ていねいなくらしが、むだを減らします。",
+    "その時期の食べ物は、おいしくておさいふにもやさしいです。",
+    "小さなもくひょうを立てると、ためる楽しみが増えます。",
+    "お金の話は、しんらいできる人とおだやかに。",
+    "いるものと、ほしいものを分けると、選びやすくなります。",
+    "ポイントやクーポンをたしかめると、小さく得をします。",
+    "手作りを楽しむと、お金も助かり、まんぞくもできます。",
     "お気に入りの店で、よい出会いがありそうです。",
-    "レシートを眺めると、暮らしの癖が見えてきます。",
-    "少し先の楽しみのために、今日は控えめに。",
-    "大切な人への贈り物は、気持ちが一番の価値です。",
-    "固定費の確認に、穏やかな時間が向いています。",
+    "レシートを見ると、お金の使い方がわかります。",
+    "少し先の楽しみのために、今日はひかえめに。",
+    "大切な人へのおくりものは、気持ちが一番大事です。",
+    "月ごとに払うお金を、ゆっくりたしかめると安心です。",
     "安いからではなく、好きだから選ぶ日です。",
-    "小さな修理や手入れが、ものを長持ちさせます。",
-    "お金は、笑顔のために使うと巡りがよくなります。"
+    "小さなしゅうりや手入れで、ものが長く使えます。",
+    "お金は、笑顔のために使うとめぐりがよくなります。"
   ];
   var BODY = [
-    "温かい飲み物で、ほっと一息つきましょう。",
+    "あたたかい飲み物で、ほっと一息つきましょう。",
     "肩の力を抜くと、呼吸が楽になります。",
-    "ゆっくり歩く時間が、心を整えます。",
-    "早めの休息が、明日の笑顔を育てます。",
-    "好きな音楽で、体を軽く揺らしてみて。",
+    "ゆっくり歩く時間が、心が落ち着きます。",
+    "早めに休むことが、明日の笑顔をそだてます。",
+    "好きな音楽で、体を軽くゆらしてみて。",
     "窓を開けて、新しい空気を取り入れましょう。",
-    "温かいお風呂で、一日をゆるめましょう。",
-    "ストレッチは、気持ちよい範囲でどうぞ。",
-    "美味しいごはんが、元気の源です。",
-    "昼寝や休憩を、自分に許してあげましょう。",
-    "日の光を浴びると、気持ちが明るくなります。",
-    "水分をこまめに取って、ほっとしましょう。",
-    "好きな香りが、気分を切り替えます。",
-    "無理のないペースが、一番の味方です。",
-    "笑うことは、心の体操です。",
-    "温かい靴下で、足元からほっとしましょう。",
-    "ゆっくり噛んで食べると、満足が増えます。",
-    "寝る前の画面は控えめに、心を休めましょう。",
-    "小さな散歩が、気分転換になります。",
+    "あたたかいおふろで、一日をゆるめましょう。",
+    "ストレッチは、気持ちよいところまでどうぞ。",
+    "おいしいごはんが、元気のもとです。",
+    "ひるねや休むことを、自分にゆるしてあげましょう。",
+    "日の光をあびると、気持ちが明るくなります。",
+    "水やお茶を少しずつ飲んで、ほっとしましょう。",
+    "好きなかおりが、気分が変わります。",
+    "むりのないペースが、一番の味方です。",
+    "笑うことは、心のたいそうです。",
+    "あたたかいくつしたで、足元からほっとしましょう。",
+    "ゆっくりかんで食べると、まんぞくが増えます。",
+    "寝る前の画面はひかえめに、心を休めましょう。",
+    "少し歩くと、気分が変わります。",
     "体を温める食事が、ほっとする時間を作ります。",
-    "今日は、自分を労わる日です。",
-    "深呼吸を三回。心が落ち着きます。",
-    "好きな服を着ると、姿勢も明るくなります。",
-    "休むことも、大切な予定です。"
+    "今日は、自分をいたわる日です。",
+    "しんこきゅうを三回。心が落ち着きます。",
+    "好きな服を着ると、しせいも明るくなります。",
+    "休むことも、大切なことです。"
   ];
   var JOY = [
-    "好きな歌を一曲、口ずさんでみましょう。",
-    "温かいお茶と、小さなお菓子をどうぞ。",
-    "空の色を、ゆっくり眺めてみましょう。",
-    "懐かしい写真を一枚、見返してみて。",
+    "好きな歌を一曲、歌ってみましょう。",
+    "あたたかいお茶と、小さなおかしをどうぞ。",
+    "空の色を、ゆっくりながめてみましょう。",
+    "なつかしい写真を一枚、見返してみて。",
     "お気に入りのカップで、一杯を楽しみましょう。",
-    "花を一輪、飾ってみましょう。",
-    "好きな香りを、部屋に広げてみて。",
-    "短い散歩で、季節の匂いを感じましょう。",
+    "花を1本、かざってみましょう。",
+    "好きなかおりを、部屋に広げてみて。",
+    "短く歩いて、季節のにおいを感じましょう。",
     "昔好きだった本を、少し開いてみて。",
-    "甘いみかんを、ゆっくり味わいましょう。",
-    "窓辺で、日向ぼっこを楽しみましょう。",
+    "甘いみかんを、ゆっくりあじわいましょう。",
+    "窓辺で、ひなたぼっこを楽しみましょう。",
     "好きなドラマの場面を思い出して、笑ってみて。",
     "小さな手紙やメモを書いてみましょう。",
-    "お気に入りの場所を、きれいに整えてみて。",
-    "新しいレシピを、一つ試してみましょう。",
-    "友人に、元気な声で連絡してみて。",
-    "好きな色の小物を、身につけてみましょう。",
-    "ゆっくりお風呂に浸かって、ほっとしましょう。",
-    "近所の景色に、小さな発見を探してみて。",
-    "好きな音楽を聴きながら、家事を楽しみましょう。",
-    "甘いものを少し、ご褒美にどうぞ。",
-    "昔の趣味に、少し触れてみましょう。",
-    "星や月を、眺めてみましょう。",
+    "お気に入りの場所を、きれいにしてみて。",
+    "新しいレシピを、一つためしてみましょう。",
+    "友人に、元気な声でれんらくしてみて。",
+    "好きな色のこものを、つけてみましょう。",
+    "ゆっくりおふろにつかって、ほっとしましょう。",
+    "近くのけしきに、小さな発見をさがしてみて。",
+    "好きな音楽を聞きながら、かじを楽しみましょう。",
+    "甘いものを少し、ごほうびにどうぞ。",
+    "昔のしゅみに、少しふれてみましょう。",
+    "星や月を、ながめてみましょう。",
     "お気に入りの服で、出かけてみて。",
     "小さな買い物で、気分を上げましょう。",
-    "好きな味噌汁で、ほっとしましょう。",
-    "写真を一枚、撮ってみましょう。",
-    "誰かの笑顔を、思い浮かべてみて。",
+    "好きなみそしるで、ほっとしましょう。",
+    "写真を1枚、とってみましょう。",
+    "誰かの笑顔を、思い出してみて。",
     "部屋に、明るい色を取り入れましょう。",
-    "ゆっくり新聞や雑誌を、楽しみましょう。",
-    "好きな果物を、味わいましょう。",
+    "ゆっくりしんぶんやざっしを、楽しみましょう。",
+    "好きなくだものを、あじわいましょう。",
     "手を温めて、ほっと一息つきましょう。",
-    "小さな目標を、一つ終えてみて。",
-    "懐かしい味を、作ってみましょう。",
-    "風の音に、耳を澄ませてみて。",
-    "お気に入りの場所で、深呼吸しましょう。",
-    "好きな映画の音楽を、聴いてみて。",
-    "夕方の空を、眺めてみましょう。",
-    "小さな「できた」を、数えてみましょう。",
-    "今日の嬉しかったことを、一つ思い出して。"
+    "小さなもくひょうを、一つ終えてみて。",
+    "なつかしい味を、作ってみましょう。",
+    "風の音に、耳をすませてみて。",
+    "お気に入りの場所で、しんこきゅうしましょう。",
+    "好きなえいがの音楽を、聞いてみて。",
+    "夕方の空を、ながめてみましょう。",
+    "小さな「できた」を、かぞえてみましょう。",
+    "今日のうれしかったことを、一つ思い出して。"
   ];
   var ITEMS = [
-    "みかん","鈴","桜色のハンカチ","温かいお茶","小さな花","お気に入りのカップ",
-    "甘いお菓子","柔らかい靴下","好きな歌","懐かしい写真","小さな手紙","明るい色の小物",
-    "旬の果物","温かい味噌汁","お気に入りの服","小さな鏡","香りのよい石けん","柔らかいタオル",
-    "好きな本","小さなノート","金色の小物","桜の小物","羊の小物","鏡餅の飾り",
-    "門松の飾り","富士山の絵","招き猫の小物","温かいマフラー","甘酒","柚子の香り"
+    "みかん","すず","さくらいろのハンカチ","あたたかいお茶","小さな花","お気に入りのカップ",
+    "甘いおかし","やわらかいくつした","好きな歌","なつかしい写真","小さな手紙","明るい色のこもの",
+    "その時期のくだもの","あたたかいみそしる","お気に入りの服","小さなかがみ","かおりのよい石けん","やわらかいタオル",
+    "好きな本","小さなノート","きんいろのこもの","さくらのこもの","ひつじのこもの","かがみもちのかざり",
+    "かどまつのかざり","富士山の絵","まねきねこのこもの","あたたかいマフラー","あまざけ","ゆずのかおり"
   ];
   var COLORS = [
-    ["桜色","#f2a7bb"],["山吹色","#e8a81c"],["金色","#c9a227"],["朱色","#d94f3d"],
-    ["若草色","#8fbf6f"],["空色","#7fb8d9"],["藤色","#a58fd0"],["桃色","#f4b8c1"],
-    ["白色","#ffffff"],["深い藍色","#2c3e6b"],["みかん色","#f08c1e"],["抹茶色","#7a9a4d"]
+    ["さくらいろ","#f2a7bb"],["やまぶき色","#e8a81c"],["きんいろ","#c9a227"],["しゅいろ","#d94f3d"],
+    ["わかくさいろ","#8fbf6f"],["そらいろ","#7fb8d9"],["ふじいろ","#a58fd0"],["ももいろ","#f4b8c1"],
+    ["しろ","#ffffff"],["こいあいいろ","#2c3e6b"],["みかん色","#f08c1e"],["まっちゃいろ","#7a9a4d"]
   ];
   /* 縁起物（福あつめ）: id, 名前, レア度1-5 */
   var FUKU_ITEMS = [
-    ["mikan","みかん",1],["bell","鈴",1],["sakura","桜",1],["ume","梅",1],["pine","松",1],
-    ["bamboo","竹",1],["fan","扇",1],["gourd","瓢箪",2],["daruma","だるま",2],["kagami","鏡餅",2],
-    ["kadomatsu","門松",2],["shime","しめ飾り",2],["turtle","亀",2],["tai","鯛",3],["maneki","招き猫",3],
-    ["koban","小判",3],["kozuchi","打ち出の小槌",3],["fuji","富士山",3],["sun","朝日",3],
-    ["crane","鶴",4],["ship","宝船",4],["shichifuku","七福神",5]
+    ["mikan","みかん",1],["bell","すず",1],["sakura","さくら",1],["ume","うめ",1],["pine","まつ",1],
+    ["bamboo","たけ",1],["fan","おうぎ",1],["gourd","ひょうたん",2],["daruma","だるま",2],["kagami","かがみもち",2],
+    ["kadomatsu","かどまつ",2],["shime","しめかざり",2],["turtle","かめ",2],["tai","たい",3],["maneki","まねきねこ",3],
+    ["koban","こばん",3],["kozuchi","うちでのこづち",3],["fuji","富士山",3],["sun","あさひ",3],
+    ["crane","つる",4],["ship","たからぶね",4],["shichifuku","しちふくじん",5]
   ];
   var RARE_WEIGHT = {1:100,2:55,3:28,4:12,5:4};
   var SKIES = ["dawn","blue","cloud","sakura","dusk","night","gold","rainbow","sea","firework","fukufull","secretfull",
@@ -644,38 +644,38 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   var ZODIAC = ["子","丑","寅","卯","辰","巳","午","未","申","酉","戌","亥"];
   var ZODIAC_NAMES = ["ねずみ","うし","とら","うさぎ","たつ","へび","うま","ひつじ","さる","とり","いぬ","いのしし"];
   var SEASONAL = {
-    "01-01":{label:"元日の金の札",sky:"gold",frame:"gold"},
-    "01-02":{label:"三が日の札",sky:"dawn",frame:"gold"},
-    "01-03":{label:"三が日の札",sky:"cloud",frame:"sakura"},
-    "02-03":{label:"節分の札",sky:"dusk",frame:"yamabuki"},
+    "01-01":{label:"お正月の金の札",sky:"gold",frame:"gold"},
+    "01-02":{label:"お正月の札",sky:"dawn",frame:"gold"},
+    "01-03":{label:"お正月の札",sky:"cloud",frame:"sakura"},
+    "02-03":{label:"せつぶんの札",sky:"dusk",frame:"yamabuki"},
     "03-03":{label:"ひな祭りの札",sky:"sakura",frame:"sakura"},
-    "07-07":{label:"七夕の札",sky:"night",frame:"night"},
+    "07-07":{label:"たなばたの札",sky:"night",frame:"night"},
     "12-25":{label:"冬のあかりの札",sky:"night",frame:"gold"},
-    "12-29":{label:"年末の福の札",sky:"dawn",frame:"yamabuki"},
-    "12-30":{label:"年末の福の札",sky:"dawn",frame:"yamabuki"},
+    "12-29":{label:"年の終わりの福の札",sky:"dawn",frame:"yamabuki"},
+    "12-30":{label:"年の終わりの福の札",sky:"dawn",frame:"yamabuki"},
     "12-31":{label:"大みそかの札",sky:"night",frame:"gold"}
   };
   /* 裏技の定義（操作の詳細は冒頭コメントと assets/urawaza.txt） */
   var SECRETS = [
-    {id:"s1", name:"金の朝日", motif:"sun", sky:"gold", boost:1, bigMotif:"mikan"},
+    {id:"s1", name:"金のあさひ", motif:"sun", sky:"gold", boost:1, bigMotif:"mikan"},
     {id:"s2", name:"もこもこ雲", motif:"sheep", sky:"cloud", boost:0},
-    {id:"s3", name:"虹の橋", motif:"sakura", sky:"rainbow", boost:1},
-    {id:"s4", name:"星空の夜", motif:"bell", sky:"night", boost:0},
-    {id:"s5", name:"宝船の福", motif:"ship", sky:"gold", boost:2, frame:"gold"},
-    {id:"s6", name:"七つの鈴", motif:"bell", sky:"rainbow", boost:2},
-    {id:"s7", name:"七回たたき", motif:"daruma", sky:"gold", boost:1},
-    {id:"s8", name:"梅と桜", motif:"ume", sky:"sakura", boost:1, bigMotif:"sakura"},
-    {id:"s9", name:"海の宝船", motif:"ship", sky:"sea", boost:1},
-    {id:"s10", name:"桜の空", motif:"sakura", sky:"sakura", boost:0},
-    {id:"s11", name:"藤色の夕空", motif:"gourd", sky:"dusk", boost:1},
-    {id:"s12", name:"月と鈴", motif:"bell", sky:"night", boost:1},
-    {id:"s13", name:"小槌の福", motif:"kozuchi", sky:"gold", boost:2, bigMotif:"kozuchi"},
-    {id:"s14", name:"打ち上げ花火", motif:"fan", sky:"firework", boost:1},
-    {id:"s15", name:"七分の福", motif:"bell", sky:"gold", boost:1},
-    {id:"s16", name:"ぞろ目の時刻", motif:"sun", sky:"gold", boost:2},
+    {id:"s3", name:"にじのはし", motif:"sakura", sky:"rainbow", boost:1},
+    {id:"s4", name:"ほしぞらの夜", motif:"bell", sky:"night", boost:0},
+    {id:"s5", name:"たからぶねの福", motif:"ship", sky:"gold", boost:2, frame:"gold"},
+    {id:"s6", name:"七つのすず", motif:"bell", sky:"rainbow", boost:2},
+    {id:"s7", name:"7回たたき", motif:"daruma", sky:"gold", boost:1},
+    {id:"s8", name:"うめとさくら", motif:"ume", sky:"sakura", boost:1, bigMotif:"sakura"},
+    {id:"s9", name:"海のたからぶね", motif:"ship", sky:"sea", boost:1},
+    {id:"s10", name:"さくらの空", motif:"sakura", sky:"sakura", boost:0},
+    {id:"s11", name:"ふじいろのゆう空", motif:"gourd", sky:"dusk", boost:1},
+    {id:"s12", name:"月とすず", motif:"bell", sky:"night", boost:1},
+    {id:"s13", name:"こづちの福", motif:"kozuchi", sky:"gold", boost:2, bigMotif:"kozuchi"},
+    {id:"s14", name:"うちあげ花火", motif:"fan", sky:"firework", boost:1},
+    {id:"s15", name:"7分の福", motif:"bell", sky:"gold", boost:1},
+    {id:"s16", name:"ぞろ目の時こく", motif:"sun", sky:"gold", boost:2},
     {id:"s17", name:"月と日のぞろ目", motif:"sakura", sky:"sakura", boost:1},
-    {id:"s18", name:"同じ運勢三連", motif:"daruma", sky:"rainbow", boost:2},
-    {id:"s19", name:"五十回目の福", motif:"koban", sky:"gold", boost:1, bigMotif:"koban"}
+    {id:"s18", name:"同じ運勢が3回", motif:"daruma", sky:"rainbow", boost:2},
+    {id:"s19", name:"50回目の福", motif:"koban", sky:"gold", boost:1, bigMotif:"koban"}
   ];
 
   function $(id){return document.getElementById(id);}
@@ -768,7 +768,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if(idx===7)return motif("sheep",x,y,s);
     return '<g transform="translate('+x+' '+y+') scale('+s+')"><circle r="30" fill="#fff6e6" stroke="#d9b878" stroke-width="3"/>'+
       '<circle cx="-20" cy="-24" r="9" fill="#f2d5a0"/><circle cx="20" cy="-24" r="9" fill="#f2d5a0"/>'+
-      '<text y="13" text-anchor="middle" font-size="34" font-weight="900" fill="#c73e2e">'+ZODIAC[idx]+'</text></g>';
+      '<text y="10" text-anchor="middle" font-size="'+(ZODIAC_NAMES[idx].length>3?19:24)+'" font-weight="900" fill="#c73e2e">'+ZODIAC_NAMES[idx]+'</text></g>';
   }
   /* ---------- 背景パーツ（空・中段・下段・飾り） ---------- */
   function rng(seed){var st=(seed>>>0)||1;return function(){st=(st*1664525+1013904223)>>>0;return st/4294967296;};}
@@ -1064,7 +1064,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   function zodiacYear(d){return (d.getMonth()===11&&d.getDate()>=25)?d.getFullYear()+1:d.getFullYear();}
   var zYear=zodiacYear(now), zIdx=((zYear-4)%12+12)%12;
   var WEEK=["日","月","火","水","木","金","土"];
-  $("dateLine").textContent=now.getFullYear()+"年"+(now.getMonth()+1)+"月"+now.getDate()+"日（"+WEEK[now.getDay()]+"）・"+(zYear!==now.getFullYear()?"来年は":"")+ZODIAC[zIdx]+"年";
+  $("dateLine").textContent=now.getFullYear()+"年"+(now.getMonth()+1)+"月"+now.getDate()+"日（"+WEEK[now.getDay()]+"）・"+(zYear!==now.getFullYear()?"来年は":"")+ZODIAC_NAMES[zIdx]+"年";
 
   /* ---------- 表示設定 ---------- */
   function applyTheme(){
@@ -1075,7 +1075,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   document.querySelectorAll("[data-theme-btn]").forEach(function(b){
     b.addEventListener("click",function(){state.theme=b.getAttribute("data-theme-btn");save();applyTheme();});
   });
-  function applySound(){$("soundBtn").textContent="音："+(state.sound?"入":"切");
+  function applySound(){$("soundBtn").textContent="音："+(state.sound?"オン":"オフ");
     $("soundBtn").setAttribute("aria-pressed",state.sound?"true":"false");}
   $("soundBtn").addEventListener("click",function(){state.sound=!state.sound;save();applySound();if(state.sound)bellSound();});
   applyTheme(); applySound();
@@ -1165,8 +1165,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("countNum").textContent=state.count;
     var fukuDistinct=FUKU_ITEMS.filter(function(it){return (state.items[it[0]]||0)>0;}).length;
     $("fukuNote").textContent=state.fukuComplete
-      ?"コンプリート！結果の背景が特別な福いっぱいの背景になります。"
-      :"引くたびに、縁起のよい品がひとつ集まります。あと"+(FUKU_ITEMS.length-fukuDistinct)+"種でコンプリートです。";
+      ?"全部集まりました！結果の背景が、福いっぱいの特別な背景になります。"
+      :"引くたびに、えんぎのよい品物が1つ集まります。あと"+(FUKU_ITEMS.length-fukuDistinct)+"種類で全部そろいます。";
     renderResultCollect();
     $("fukuGrid").innerHTML=FUKU_ITEMS.map(function(it){
       var c=state.items[it[0]]||0;
@@ -1178,7 +1178,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var distinct=Object.keys(state.secrets).filter(function(k){return state.secrets[k]>0;}).length;
     if(distinct>0){
       $("secretCollect").classList.add("show");
-      $("secretNote").textContent=state.secretComplete?"コンプリート！結果の背景が特別な星空と虹の背景になります。":"集めたひみつの福　"+distinct+" / "+SECRETS.length;
+      $("secretNote").textContent=state.secretComplete?"全部集まりました！結果の背景が、ほしぞらとにじの特別な背景になります。":"集めたひみつの福　"+distinct+" / "+SECRETS.length;
       $("secretGrid").innerHTML=SECRETS.map(function(s){
         var c=state.secrets[s.id]||0;
         return '<div class="cell'+(c?"":" locked")+'">'+
@@ -1292,7 +1292,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if(r.special)badges+='<span class="badge gold">七つの福がそろった特別な札</span>';
     if(r.fortune==="福大吉")badges+='<span class="badge gold">金の福みくじ</span>';
     if(r.seasonalLabel)badges+='<span class="badge">'+r.seasonalLabel+'</span>';
-    badges+='<span class="badge">'+r.year+'年・'+ZODIAC[((r.year-4)%12+12)%12]+'年、'+ZODIAC_NAMES[((r.year-4)%12+12)%12]+'の福</span>';
+    badges+='<span class="badge">'+r.year+'年、'+ZODIAC_NAMES[((r.year-4)%12+12)%12]+'の福</span>';
     $("badges").innerHTML=badges;
     $("openingText").textContent=OPENING[r.opening];
     $("enText").textContent=EN[r.en];
@@ -1303,14 +1303,14 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     $("colorText").textContent=COLORS[r.color][0];
     $("colorSwatch").style.background=COLORS[r.color][1];
     var itemName=(FUKU_ITEMS[r.itemIdx]||[])[1]||"";
-    $("cardMeta").textContent=r.date+"　第"+r.num+"番　・　集まった福："+itemName;
-    $("qrPanel").classList.remove("show");
+    $("cardMeta").textContent=r.date+"　札の番号 "+r.num+"　・　今回集まった品物："+itemName;
+    renderQR(r);
     renderResultCollect();
     setTimeout(function(){card.scrollIntoView({behavior:"smooth",block:"start"});},60);
   }
   function resultText(r){
-    return "今日の福みくじ\n"+r.date+"　第"+r.num+"番\n【"+r.fortune+"】"+OPENING[r.opening]+"\n"+
-      "人との縁："+EN[r.en]+"\nお金："+MONEY[r.money]+"\n体："+BODY[r.body]+"\n"+
+    return "今日の福みくじ\n"+r.date+"　札の番号 "+r.num+"\n【"+r.fortune+"】"+OPENING[r.opening]+"\n"+
+      "人とのつながり："+EN[r.en]+"\nお金："+MONEY[r.money]+"\nからだ："+BODY[r.body]+"\n"+
       "今日の小さな楽しみ："+JOY[r.joy]+"\nラッキー品物："+ITEMS[r.lucky]+"　ラッキー色："+COLORS[r.color][0];
   }
 
@@ -1363,7 +1363,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       var streakHit=state.fortuneStreak>=3;
       if(streakHit)state.fortuneStreak=0;
       save(); renderCollects(r.itemId); showResult(r);
-      if(newlyFukuComplete)toast("福あつめコンプリート！特別な背景になりました");
+      if(newlyFukuComplete)toast("福あつめが全部そろいました！特別な背景になりました");
       if(drawDate.getMinutes()%10===7)activateSecret("s15");
       if(drawDate.getHours()===drawDate.getMinutes())activateSecret("s16");
       if(drawDate.getMonth()+1===drawDate.getDate())activateSecret("s17");
@@ -1379,7 +1379,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if(drawing)return;
     holding=true; holdStart=Date.now();
     scene.classList.add("holding");
-    $("holdHint").textContent="そのまま振って…";
+    $("holdHint").textContent="そのまま長く押して…";
     tone(520,0,.25,"triangle");
     holdTimer=setTimeout(function(){
       if(!holding)return;
@@ -1419,18 +1419,18 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   var shakeLastAcc=null, shakeLastSample=0, shakePeaks=[];
   var resetModalEl=$("resetModal");
   function defaultHint(){
-    return shakeEnabled?"筒を長押し、またはスマホを振ってね":"筒を長押しして振ってね";
+    return shakeEnabled?"筒を長く押すか、スマホを振ってね":"筒を長く押してね";
   }
   function updateShakeUI(){
     var btn=$("shakeBtn");
     if(shakeEnabled){
-      btn.textContent="振って引く：入";
+      btn.textContent="振って引く：オン";
       btn.setAttribute("aria-pressed","true");
     }else if(shakeNeedsPermission&&state.shakePref){
-      btn.textContent="振って引くを有効にする";
+      btn.textContent="振って引くをオンにする";
       btn.setAttribute("aria-pressed","false");
     }else{
-      btn.textContent="振って引く：切";
+      btn.textContent="振って引く：オフ";
       btn.setAttribute("aria-pressed","false");
     }
     if(!drawing&&!holding)$("holdHint").textContent=defaultHint();
@@ -1484,7 +1484,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if(shakeEnabled){
       state.shakePref=false; save();
       stopShakeListening();
-      toast("振って引くを切りました");
+      toast("振って引くをオフにしました");
       return;
     }
     state.shakePref=true; save();
@@ -1496,11 +1496,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
           toast("スマホを振ると引けます");
         }else{
           state.shakePref=false; save(); updateShakeUI();
-          toast("許可されませんでした。筒の長押しで引けます");
+          toast("ゆるされませんでした。筒を長く押しても引けます");
         }
       }).catch(function(){
         state.shakePref=false; save(); updateShakeUI();
-        toast("許可されませんでした。筒の長押しで引けます");
+        toast("ゆるされませんでした。筒を長く押しても引けます");
       });
     }else{
       startShakeListening();
@@ -1544,7 +1544,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       cardEl.classList.remove("secretflash"); void cardEl.offsetWidth;
       cardEl.classList.add("secretflash");
     }
-    if(newlySecretComplete)toast("ひみつの福コンプリート！特別な背景になりました");
+    if(newlySecretComplete)toast("ひみつの福が全部そろいました！特別な背景になりました");
     sparkleAt(14+rand(70),14+rand(40));
     setTimeout(function(){sparkleAt(14+rand(70),14+rand(40));},260);
     secretSound();
@@ -1648,22 +1648,76 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     location.reload();
   });
   $("copyBtn").addEventListener("click",function(){
-    if(current)copyText(resultText(current),"結果をコピーしました");
+    if(current)copyText(resultText(current),"結果の文をコピーしました");
   });
-  $("qrBtn").addEventListener("click",function(){
-    if(!current)return;
-    var code=encodeResult(current);
-    var payload=PUBLIC_BASE_URL?(PUBLIC_BASE_URL+"#f="+code):("fukumikuji:"+code);
+  var currentQR=null, currentPayload="";
+  function renderQR(r){
+    var code=encodeResult(r);
+    currentPayload=PUBLIC_BASE_URL?(PUBLIC_BASE_URL+"#f="+code):("fukumikuji:"+code);
     try{
-      var qr=qrcode(0,"M"); qr.addData(payload); qr.make();
-      $("qrBox").innerHTML=qr.createSvgTag({cellSize:5,margin:8,scalable:true});
-    }catch(e){$("qrBox").textContent="QRを作れませんでした";}
-    $("codeText").textContent=payload;
+      currentQR=qrcode(0,"M"); currentQR.addData(currentPayload); currentQR.make();
+      $("qrBox").innerHTML=currentQR.createSvgTag({cellSize:5,margin:8,scalable:true});
+    }catch(e){currentQR=null;$("qrBox").textContent="QRコードを作れませんでした";}
+    $("codeText").textContent=currentPayload;
     $("qrPanel").classList.add("show");
-    $("qrPanel").scrollIntoView({behavior:"smooth",block:"start"});
-  });
+  }
+  function saveQRImage(){
+    if(!current||!currentQR){toast("QRコードを作れませんでした");return;}
+    try{
+      var W=900,H=1180,canvas=document.createElement("canvas");
+      canvas.width=W; canvas.height=H;
+      var ctx=canvas.getContext("2d");
+      if(!ctx)throw new Error("no canvas");
+      ctx.fillStyle="#fff6e6"; ctx.fillRect(0,0,W,H);
+      ctx.strokeStyle="#c73e2e"; ctx.lineWidth=10;
+      ctx.strokeRect(24,24,W-48,H-48);
+      ctx.textAlign="center"; ctx.fillStyle="#402b24";
+      ctx.font="bold 52px sans-serif";
+      ctx.fillText("今日の福みくじ",W/2,118);
+      ctx.fillStyle="#bf3524";
+      ctx.font="900 96px sans-serif";
+      ctx.fillText(current.fortune,W/2,238);
+      ctx.fillStyle="#7d5c50"; ctx.font="bold 36px sans-serif";
+      ctx.fillText(current.date+"　札の番号 "+current.num,W/2,306);
+      var n=currentQR.getModuleCount(), quiet=4, size=620;
+      var cell=size/(n+quiet*2), ox=(W-size)/2, oy=352;
+      ctx.fillStyle="#ffffff"; ctx.fillRect(ox,oy,size,size);
+      ctx.fillStyle="#000000";
+      for(var row=0;row<n;row++)for(var col=0;col<n;col++){
+        if(currentQR.isDark(row,col)){
+          ctx.fillRect(ox+(col+quiet)*cell,oy+(row+quiet)*cell,Math.ceil(cell),Math.ceil(cell));
+        }
+      }
+      ctx.fillStyle="#402b24"; ctx.font="bold 38px sans-serif";
+      ctx.fillText("カメラで読み取ると、同じ札が開きます",W/2,oy+size+72);
+      ctx.fillStyle="#7d5c50"; ctx.font="30px sans-serif";
+      ctx.fillText("受け取った人の集めた品物や回数は変わりません",W/2,oy+size+126);
+      var done=function(url){
+        var a=document.createElement("a");
+        a.href=url; a.download="fuku-mikuji-qr.png";
+        document.body.appendChild(a); a.click();
+        setTimeout(function(){document.body.removeChild(a);},400);
+        toast("QR画像を保存しました");
+      };
+      if(canvas.toBlob){
+        canvas.toBlob(function(blob){
+          if(!blob){toast("このスマホやパソコンでは保存できませんでした");return;}
+          var url=URL.createObjectURL(blob);
+          done(url);
+          setTimeout(function(){URL.revokeObjectURL(url);},4000);
+        },"image/png");
+      }else if(canvas.toDataURL){
+        done(canvas.toDataURL("image/png"));
+      }else{
+        toast("このスマホやパソコンでは保存できませんでした");
+      }
+    }catch(e){
+      toast("このスマホやパソコンでは保存できませんでした");
+    }
+  }
+  $("saveQrBtn").addEventListener("click",saveQRImage);
   $("copyCodeBtn").addEventListener("click",function(){
-    copyText($("codeText").textContent,"札のリンクをコピーしました");
+    copyText($("codeText").textContent,"札を開くリンクをコピーしました");
   });
   $("simulateBtn").addEventListener("click",function(){
     if(!current)return;
@@ -1679,7 +1733,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
   });
 
   /* ---------- 新しいバージョンの案内 ---------- */
-  $("versionLine").textContent="版 "+APP_VERSION;
+  $("versionLine").textContent="バージョン "+APP_VERSION;
   $("updateReload").addEventListener("click",function(){location.reload();});
   $("updateDismiss").addEventListener("click",function(){$("updateBar").hidden=true;});
   if(window.fetch){
